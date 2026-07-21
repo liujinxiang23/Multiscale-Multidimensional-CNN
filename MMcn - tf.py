@@ -1,5 +1,3 @@
-# %%自己真正的代码
-
 #import keras
 
 import tensorflow as tf
@@ -176,12 +174,10 @@ conv_layer2 = Conv3D(filters=16, kernel_size=(3, 3, 5), activation='relu')(conv_
 #(None, 19, 19, 18, 32)
 #conv3d_shape = conv_layer3._keras_shape
 conv3d_shape = conv_layer2.shape
-conv_layer3 = Reshape((conv3d_shape[1], conv3d_shape[2], conv3d_shape[3]*conv3d_shape[4]))(conv_layer2)
-conv_layer4 = Conv2D(filters=32, kernel_size=(3,3), activation='relu')(conv_layer3)
-#以下为多尺度信息
-
-conv_layer42 =MaxPool2D(pool_size=(3,3), strides=(1,1), padding='valid')(conv_layer4)
-conv_layer4_2 = Conv2D(filters=32, kernel_size=(5,5), activation='relu')(conv_layer3)
+#conv_layer3 = Reshape((conv3d_shape[1], conv3d_shape[2], conv3d_shape[3]*conv3d_shape[4]))(conv_layer2)
+#conv_layer4 = Conv2D(filters=32, kernel_size=(3,3), activation='relu')(conv_layer3)
+#conv_layer42 =MaxPool2D(pool_size=(3,3), strides=(1,1), padding='valid')(conv_layer4)
+#conv_layer4_2 = Conv2D(filters=32, kernel_size=(5,5), activation='relu')(conv_layer3)
 conv_layer4=layers.add([conv_layer42,conv_layer4_2])
 
 
